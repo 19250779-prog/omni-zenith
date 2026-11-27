@@ -22,7 +22,7 @@ import {
   fetchLatestBaileysVersion,
   Browsers,
   makeCacheableSignalKeyStore,
-} from '@whiskeysockets/baileys'
+} from 'baileys'
 import { Boom } from '@hapi/boom'
 import pino from 'pino'
 import qrcode from 'qrcode-terminal'
