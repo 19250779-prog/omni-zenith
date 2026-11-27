@@ -12,7 +12,7 @@ sistem RPG, game, otomasi grup, dan ratusan plugin dalam satu koneksi.
 [![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org)
 [![Baileys](https://img.shields.io/badge/Baileys-WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white)](https://github.com/WhiskeySockets/Baileys)
 [![Plugins](https://img.shields.io/badge/Plugins-300%2B-7c3aed?style=for-the-badge)](#-tambah-fitur-baru)
-[![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](#-lisensi)
+[![License](https://img.shields.io/badge/License-GPL--3.0-blue?style=for-the-badge)](#-lisensi)
 
 </div>
 
@@ -101,7 +101,7 @@ Menu lengkap: `.menu` (per kategori) atau `.allmenu` (semua command).
 
 ```bash
 # 1. Clone repo
-git clone https://github.com/<username>/omni-zenith.git
+git clone https://github.com/19250779-prog/omni-zenith.git
 cd omni-zenith
 
 # 2. Install dependencies
@@ -236,25 +236,54 @@ export default handler
 
 ## ❓ FAQ
 
-**Q: Bot delay atau antri?**
+<details>
+<summary><b>Bot delay atau antri?</b></summary>
+
 > Cek `core/antrian-pesan.js` — ada antrian bawaan biar tidak numpuk.
 
-**Q: Plugin tidak kebaca?**
+</details>
+
+<details>
+<summary><b>Plugin tidak kebaca?</b></summary>
+
 > Pastikan ada `export default handler` dan `handler.command` berupa regex yang benar.
 
-**Q: `npm install` error soal better-sqlite3?**
+</details>
+
+<details>
+<summary><b><code>npm install</code> error soal better-sqlite3?</b></summary>
+
 > Butuh compiler native (`build-essential` di Linux, Xcode CLT di Mac).
 
-**Q: Data user lama hilang setelah update?**
+</details>
+
+<details>
+<summary><b>Data user lama hilang setelah update?</b></summary>
+
 > Tidak. `users.json` & `prefix.json` otomatis dimigrasi ke SQLite (file lama jadi `.migrated`).
 
-**Q: Stiker audio (`.sa`) tidak bunyi?**
+</details>
+
+<details>
+<summary><b>Stiker audio (<code>.sa</code>) tidak bunyi?</b></summary>
+
 > Butuh ffmpeg dengan encoder `libopus`. Cek `ffmpeg -encoders | grep libopus`.
 
-**Q: Download YouTube gagal?**
+</details>
+
+<details>
+<summary><b>Download YouTube gagal?</b></summary>
+
 > Bot punya 3 sumber berurutan (yt-dlp → API → cobalt). Kalau semua gagal, cek koneksi ke googlevideo.com — kadang IP hosting dibatasi YouTube.
 
----
+</details>
+
+<details>
+<summary><b>Dashboard web / Track Data tidak muncul?</b></summary>
+
+> Route `/gateway` dan `/kategori/*` butuh `server/gateway.js` & `server/nusantara.js` + environment `CLOUDFLARE_PUBLIC_URL`. File gateway bersifat privat dan tidak ikut di repo publik.
+
+</details>
 
 ## 📜 Lisensi & Kredit
 
@@ -269,5 +298,5 @@ untuk atribusi lengkap.
 
 © 2026 Omni Zenith — Beyond Knowledge, Beyond Limits.
 
-[![Website](https://img.shields.io/badge/Website-awangofc.my.id-0ea5e9?style=flat-square&logo=googlechrome)](https://awangofc.my.id)
-[![WhatsApp](https://img.shields.io/badge/WhatsApp-Chat-25D366?style=flat-square&logo=whatsapp)](https://wa.me/556184127506)
+[![Website](https://img.shields.io/badge/Website-gateway.jack--ai.my.id-0ea5e9?style=flat-square&logo=googlechrome)](https://gateway.jack-ai.my.id)
+[![WhatsApp](https://img.shields.io/badge/WhatsApp-62895404147521-25D366?style=flat-square&logo=whatsapp)](https://wa.me/62895404147521)

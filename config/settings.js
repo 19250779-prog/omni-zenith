@@ -39,7 +39,7 @@ export const settings = {
     groupId: '',
     channelLink: '',
     channelId: '',
-    githubLink: 'https://github.com/fxcomunity',
+    githubLink: 'https://github.com/19250779-prog/omni-zenith',
   },
 
   // ------------------------------------------
