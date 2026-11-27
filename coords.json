@@ -1,0 +1,135 @@
+{
+  "slots": {
+    "name_cover": {
+      "x": 368,
+      "y": 90,
+      "w": 310,
+      "h": 34
+    },
+    "name": {
+      "x": 374,
+      "y": 96,
+      "size": 23,
+      "maxWidth": 290,
+      "bold": true,
+      "color": "#f4f7ff"
+    },
+    "id_cover": {
+      "x": 369,
+      "y": 128,
+      "w": 300,
+      "h": 25
+    },
+    "id": {
+      "x": 374,
+      "y": 132,
+      "size": 14,
+      "maxWidth": 286,
+      "color": "#dce8f9"
+    },
+    "profile_picture": {
+      "x": 261,
+      "y": 98,
+      "w": 87,
+      "h": 87,
+      "radius": 8
+    },
+    "location_cover": {
+      "x": 298,
+      "y": 198,
+      "w": 360,
+      "h": 28
+    },
+    "location": {
+      "x": 302,
+      "y": 202,
+      "size": 18,
+      "maxWidth": 346,
+      "color": "#dce8f9"
+    },
+    "rank_now_cover": {
+      "x": 262,
+      "y": 286,
+      "w": 84,
+      "h": 90
+    },
+    "rank_now_icon": {
+      "x": 268,
+      "y": 292,
+      "w": 72,
+      "h": 78
+    },
+    "rank_high_icon": {
+      "x": 489,
+      "y": 292,
+      "w": 82,
+      "h": 78
+    },
+    "rank_high_cover": {
+      "x": 485,
+      "y": 286,
+      "w": 90,
+      "h": 90
+    },
+    "rank_high_stars_cover": {
+      "x": 513,
+      "y": 368,
+      "w": 48,
+      "h": 25
+    },
+    "rank_high_stars": {
+      "x": 515,
+      "y": 370,
+      "size": 18,
+      "maxWidth": 42,
+      "bold": true,
+      "color": "#f7f8ff"
+    },
+    "hero_icons": [
+      {
+        "x": 258,
+        "y": 545,
+        "w": 44,
+        "h": 44
+      },
+      {
+        "x": 313,
+        "y": 545,
+        "w": 44,
+        "h": 44
+      },
+      {
+        "x": 369,
+        "y": 545,
+        "w": 44,
+        "h": 44
+      }
+    ],
+    "total_match_cover": {
+      "x": 757,
+      "y": 622,
+      "w": 100,
+      "h": 26
+    },
+    "total_match": {
+      "x": 764,
+      "y": 626,
+      "size": 16,
+      "maxWidth": 90,
+      "color": "#f4f7ff"
+    },
+    "like_cover": {
+      "x": 755,
+      "y": 651,
+      "w": 100,
+      "h": 27
+    },
+    "like": {
+      "x": 764,
+      "y": 655,
+      "size": 16,
+      "maxWidth": 90,
+      "color": "#f4f7ff"
+    }
+  }
+}

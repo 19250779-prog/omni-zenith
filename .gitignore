@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+
+# Environment & secrets — JANGAN PERNAH DI-COMMIT
+.env
+.env.*
+!.env.example
+
+# Session WhatsApp & data runtime — RAHASIA
+sessions/
+auth_info/
+*.session
+
+# Database runtime
+data/database/
+*.db
+*.sqlite
+*.sqlite3
+
+# File sementara & sampah
+UsersuserAppDataLocalTemp*
+*.log
+*.tmp
+*.part
+.DS_Store
+Thumbs.db
+
+# Config lokal tooling
+.devin/
+.vscode/
+.idea/
+
+# File migrasi lama (cadangan lokal)
+*.migrated
+
+# Backup bot (ukuran besar, data runtime)
+data/backups/
+
+# Binary tool — di-download otomatis saat runtime
+bin/
+cloudflared
+
+# Kode website/dashboard privat — tidak dipublikasikan
+server/gateway.js
+server/tunnel.js
+plugins/info/gateway.js

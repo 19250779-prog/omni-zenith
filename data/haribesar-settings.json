@@ -1,0 +1,9 @@
+{
+  "enabled": true,
+  "categories": {
+    "nasional": true,
+    "agama": true,
+    "internasional": true
+  },
+  "lastSentDate": "2026-11-25"
+}
