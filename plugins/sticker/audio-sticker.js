@@ -4,7 +4,7 @@ import { settings } from '../../config/settings.js'
 import { getFfmpegBinPath } from '../../lib/ytdlp.js'
 
 const AUDIO_LIMIT_SEC = 25
-const SESSION_TTL_SEC = 60
+const SESSION_TTL_SEC = 99
 const audioSessions = (globalThis.__audioStickerSessions ||= new Map())
 
 const MEDIA_TYPES = {
@@ -125,7 +125,7 @@ const handler = async (m, { conn, text, command }) => {
       `Stiker yang bisa bunyi!\n\n` +
       `• Kirim/reply *video* dengan *${cmd}* → stiker animasi + suara\n` +
       `• Reply *foto/stiker* dengan *${cmd}* → mulai sesi ${SESSION_TTL_SEC} detik,\n` +
-      `  lalu reply *audio/voice note/video* dengan *${cmd}* untuk gabung\n` +
+      `  lalu kirim audio/voice note langsung, atau reply audio dengan *${cmd}*\n` +
       `• Pack custom: *${cmd} NamaPack|Author*\n` +
       `• Batal: *${cmd} cancel*`
     )
@@ -139,7 +139,15 @@ const handler = async (m, { conn, text, command }) => {
     await react(conn, m, '⏳')
     try {
       const suara = await unduhMedia(conn, m, media)
-      await kirimAudioSticker(conn, m, activeSession.media, activeSession.kind, suara, pack, author)
+      await kirimAudioSticker(
+        conn,
+        m,
+        activeSession.media,
+        activeSession.kind,
+        suara,
+        activeSession.pack || pack,
+        activeSession.author || author
+      )
       endSession(key)
       await react(conn, m, '✅')
     } catch (error) {
@@ -184,11 +192,18 @@ const handler = async (m, { conn, text, command }) => {
       }
     }, SESSION_TTL_SEC * 1000)
 
-    audioSessions.set(key, { media: original, kind, timer })
+    audioSessions.set(key, {
+      media: original,
+      kind,
+      pack,
+      author,
+      startedAt: Date.now(),
+      timer,
+    })
 
     await m.reply(
       `🔊 *Sesi audio sticker dimulai* (${SESSION_TTL_SEC} detik)\n\n` +
-      `Sekarang reply *voice note/audio/video* dengan *${cmd}* untuk digabung\n` +
+      `Sekarang kirim *voice note/audio* langsung, atau reply audio dengan *${cmd}*\n` +
       `Batal dengan *${cmd} cancel*`
     )
     await react(conn, m, '✅')
@@ -199,7 +214,42 @@ const handler = async (m, { conn, text, command }) => {
   }
 }
 
-handler.command = /^(sa|stickeraudio|stikeraudio|saudio|audiosticker)$/i
+handler.onMessage = async (m, { conn }) => {
+  if (m.isSelf) return false
+
+  const key = sessionKey(m)
+  const activeSession = audioSessions.get(key)
+  if (!activeSession) return false
+  if (Date.now() - activeSession.startedAt > SESSION_TTL_SEC * 1000) {
+    endSession(key)
+    return false
+  }
+
+  const media = extractMedia(m)
+  if (media?.kind !== 'audio') return false
+
+  await react(conn, m, '⏳')
+  try {
+    const audio = await unduhMedia(conn, m, media)
+    await kirimAudioSticker(
+      conn,
+      m,
+      activeSession.media,
+      activeSession.kind,
+      audio,
+      activeSession.pack,
+      activeSession.author
+    )
+    endSession(key)
+    await react(conn, m, '✅')
+  } catch (error) {
+    await react(conn, m, '❌')
+    await m.reply(`❌ Gagal gabung audio: ${error?.message || error}`)
+  }
+  return true
+}
+
+handler.command = /^(sa|stickeraudio|stikeraudio|stikaudio|saudio|audiosticker)$/i
 handler.help = ['sa (video/foto+audio)', 'saudio Pack|Author', 'sa cancel']
 handler.menuHelp = ['sa']
 handler.tags = ['sticker']

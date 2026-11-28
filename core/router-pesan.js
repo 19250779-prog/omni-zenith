@@ -183,17 +183,13 @@ async function handleIncomingMessage(conn, raw) {
   if (moderated) return
 
   const text = extractText(messageContent)
-
-  if (!text) return
-
-  const parsed = parseCommand(text, prefix)
-  if (!parsed) return
+  const parsed = text ? parseCommand(text, prefix) : null
 
   // Mode self: cuma owner / akun bot sendiri yang boleh pakai command
   if (isSelfMode() && !isSelf && !(await isOwner(sender, conn))) return
 
-  const plugin = findPluginByCommand(parsed.command)
-  if (!plugin) {
+  const plugin = parsed ? findPluginByCommand(parsed.command) : null
+  if (parsed && !plugin) {
     try {
       const handled = await sendTypoSuggestion(conn, raw, chat, prefix, parsed.command)
       if (!handled) {
@@ -205,15 +201,17 @@ async function handleIncomingMessage(conn, raw) {
     return
   }
 
-  const contextInfo = messageContent?.extendedTextMessage?.contextInfo
-  const quotedMessage = contextInfo?.quotedMessage || null
-
-  const mentionCtx =
+  const contextInfo =
     messageContent?.extendedTextMessage?.contextInfo ||
     messageContent?.imageMessage?.contextInfo ||
     messageContent?.videoMessage?.contextInfo ||
+    messageContent?.audioMessage?.contextInfo ||
+    messageContent?.stickerMessage?.contextInfo ||
     messageContent?.documentMessage?.contextInfo ||
-    null
+    messageContent?.documentWithCaptionMessage?.message?.documentMessage?.contextInfo
+  const quotedMessage = contextInfo?.quotedMessage || null
+
+  const mentionCtx = contextInfo || null
 
   const mediaAktif = mediaPadaPesan(messageContent)
 
@@ -222,9 +220,9 @@ async function handleIncomingMessage(conn, raw) {
     chat,
     sender,
     isGroup: chat.endsWith('@g.us'),
-    text: parsed.text,
-    args: parsed.args,
-    command: parsed.command,
+    text: parsed?.text || text || '',
+    args: parsed?.args || [],
+    command: parsed?.command || '',
     pushName: raw.pushName || (isSelf ? 'Owner' : 'Kak'),
     isSelf,
     mentionedJid: mentionCtx?.mentionedJid || [],
@@ -280,6 +278,19 @@ async function handleIncomingMessage(conn, raw) {
     const chunks = []
     for await (const chunk of stream) chunks.push(chunk)
     return Buffer.concat(chunks)
+  }
+
+  if (!parsed) {
+    const messageContext = { conn, rawConn: conn, usedPrefix: prefix, settings }
+    for (const hookPlugin of pluginStore.values()) {
+      if (hookPlugin.disabled || typeof hookPlugin.onMessage !== 'function') continue
+      try {
+        if (await hookPlugin.onMessage(m, messageContext)) return
+      } catch (err) {
+        console.log(`  \x1b[33m⚠\x1b[0m  Hook onMessage gagal (${hookPlugin.filePath || '?'}): ${err.message}`)
+      }
+    }
+    return
   }
 
   const styledConn = createStyledConnection(conn, m)

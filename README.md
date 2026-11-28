@@ -195,6 +195,8 @@ dan `.env` untuk API keys & kredensial. Beberapa env penting:
 LOGIN_METHOD=qr           # qr atau pairing
 PAIRING_NUMBER=           # wajib jika pairing
 YOUTUBE_API_KEY=          # untuk .topmsc & fitur YouTube
+BINDERBYTE_API_KEY=       # untuk .ckrs dan /api/cek-resi
+TRACKING_API_TOKEN=       # opsional: Bearer token endpoint REST cek resi
 COBALT_API_URL=           # opsional, resolver download tambahan
 QIRO_COBALT_URL=          # alternatif nama cobalt
 QIRO_DOWNLOADER_KEY=      # opsional, auth cobalt
@@ -202,6 +204,21 @@ GOOGLE_DRIVE_CLIENT_ID=   # untuk .backupsc (backup ke Drive)
 ```
 
 Lihat `.env.example` untuk daftar lengkap.
+
+### Cek resi
+
+Isi `BINDERBYTE_API_KEY`, lalu gunakan `.ckrs jne NOMOR_RESI`. REST API menerima
+`GET /api/cek-resi?courier=jne&awb=NOMOR_RESI` atau `POST /api/cek-resi` dengan
+JSON `{ "courier": "jne", "awb": "NOMOR_RESI" }`. Jika `TRACKING_API_TOKEN`
+diatur, sertakan `Authorization: Bearer TOKEN`.
+
+### Kuis
+
+Command kuis: `.tebaklagu`, `.tebakgambar`, `.tebakangka`, `.susunkata`,
+`.tekateki`, dan `.jawab <jawaban>`. Lagu dan gambar memakai koleksi lokal
+opsional di `assets/audio/tebaklagu/` dan `assets/image/tebakgambar/`; nama file
+lagu memakai format `Artis__Judul.mp3`, sedangkan gambar memakai
+`jawaban__petunjuk.jpg`.
 
 ---
 

@@ -120,6 +120,7 @@ function startGatewayServer(sharedServer = null) {
       if (
         url.pathname === '/gateway' ||
         url.pathname === '/api/gateway' ||
+        url.pathname === '/api/cek-resi' ||
         url.pathname === '/google-drive/callback' ||
         jalurNusantara
       ) {
