@@ -17,7 +17,7 @@
 
 import { settings } from '../config/settings.js'
 import { getActivePrefix } from './prefix.js'
-import { downloadContentFromMessage } from '@whiskeysockets/baileys'
+import { downloadContentFromMessage } from 'baileys'
 import { findPluginByCommand, pluginStore } from './pemuat-plugin.js'
 import { sendTypoSuggestion } from './deteksi-typo.js'
 import { enqueue } from './antrian-pesan.js'

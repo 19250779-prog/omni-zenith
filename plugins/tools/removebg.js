@@ -21,7 +21,7 @@ import path from 'node:path'
 import crypto from 'node:crypto'
 import { spawn } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
-import { downloadContentFromMessage } from '@whiskeysockets/baileys'
+import { downloadContentFromMessage } from 'baileys'
 
 const MAX_INPUT_SIZE = 12 * 1024 * 1024
 const TIMEOUT_WORKER = Number(process.env.QIRO_REMOVEBG_TIMEOUT_MS) || 180000

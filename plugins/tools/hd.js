@@ -16,7 +16,7 @@
  */
 
 import sharp from 'sharp'
-import { downloadContentFromMessage } from '@whiskeysockets/baileys'
+import { downloadContentFromMessage } from 'baileys'
 
 const MAX_INPUT_SIZE = 15 * 1024 * 1024
 const MAX_UPSCALE_DIMENSION = 2400

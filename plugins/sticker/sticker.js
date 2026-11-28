@@ -5,7 +5,7 @@ import fs from 'fs/promises'
 import { spawn } from 'child_process'
 import sharp from 'sharp'
 import webpmux from 'node-webpmux'
-import { downloadContentFromMessage } from '@whiskeysockets/baileys'
+import { downloadContentFromMessage } from 'baileys'
 import { settings } from '../../config/settings.js'
 import { getFfmpegBinPath } from '../../lib/ytdlp.js'
 

@@ -9,7 +9,7 @@
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { downloadContentFromMessage } from '@whiskeysockets/baileys'
+import { downloadContentFromMessage } from 'baileys'
 
 import { CONFIG } from '../../lib/aicheck/config.js'
 import { extractText, normalizeText } from '../../lib/aicheck/extractor.js'
