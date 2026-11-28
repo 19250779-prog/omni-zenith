@@ -21,6 +21,7 @@ sistem RPG, game, otomasi grup, dan ratusan plugin dalam satu koneksi.
 ## 📋 Daftar Isi
 
 - [Fitur Unggulan](#-fitur-unggulan)
+- [AI Tools Kontributor](#-ai-tools-kontributor)
 - [Contoh Perintah](#-contoh-perintah)
 - [Cara Pasang](#-cara-pasang)
 - [Cara Konek WhatsApp](#-cara-konek-whatsapp)
@@ -46,6 +47,10 @@ sistem RPG, game, otomasi grup, dan ratusan plugin dalam satu koneksi.
 | 🛠️ **Tools** | PDF merge, image tools (compress/resize/remove-bg), encode/decode, scraper web, speedtest, OSINT |
 | 💼 **Ekonomi** | Dompet, jualan, marketplace internal, transfer, donasi QRIS |
 | ⚙️ **Teknis** | Plugin auto-load + hot reload, SQLite, pairing code login, multi-prefix per chat, antrian anti-delay |
+
+## 🤝 AI Tools Kontributor
+
+Lihat daftar AI tools yang digunakan untuk kontribusi, lengkap dengan logo dan tautan resminya di [Ai-Tools.md](Ai-Tools.md).
 
 ---
 
